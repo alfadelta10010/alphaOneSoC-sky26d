@@ -1,0 +1,6 @@
+# run.sh LONG=1: the long runs, tens of millions of clocks each (the bench built with -DTT_SD and sd_spi_model.v).
+# Same columns as list.txt.
+#   sd_init  an SD card (sd_spi_model.v) on CS# uo_out[5], SCK uo_out[3], MOSI uo_out[1] and DO ui_in[1]
+#   audio    the eleven PWM1 tones on uo_out[7], every period measured, and PWM0 on uo_out[6]
+sd_init|sd_init|1||+SD
+audio|audio|1||
