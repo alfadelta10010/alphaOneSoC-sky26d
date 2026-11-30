@@ -14,7 +14,8 @@ command -v yosys >/dev/null || { echo "zero_area.sh: yosys not on PATH" >&2; exi
 W=${ZA_DIR:-$ROOT/build/za}; rm -rf "$W"; mkdir -p "$W/a"
 if [ -n "${ZA_BASE_SRC:-}" ]; then mkdir -p "$W/a/src"; cp "$ZA_BASE_SRC"/*.v "$W/a/src/"   # tree without .git: BASE src given
 else git -C "$ROOT" archive "$BASE" src | tar -x -C "$W/a"; fi
-SRCS="tt_um_alfadelta10010_alphaone_soc.v alphaone_soc.v fyracore.v alu.v branchCtrl.v clint.v compressed_decoder.v controller.v csr.v decoder.v muldiv.v pmp.v regFile.v signExt.v qspi_ctrl.v mem_ctrl.v soc_bus.v uart.v gpio.v spi.v syscon.v"
+# the info.yaml source_files except rf_top.v (rf_plain.v replaces it)
+SRCS="tt_um_alfadelta10010_alphaone_soc.v alphaone_soc.v fyracore.v alu.v branchCtrl.v clint.v compressed_decoder.v controller.v csr.v decoder.v muldiv.v pmp.v regFile.v cache.v signExt.v qspi_ctrl.v mem_ctrl.v soc_bus.v plic.v uart.v gamepad.v pwm.v pinmux.v gpio.v spi.v syscon.v"
 cat > "$W/rf_plain.v" <<'V'
 module rf_top(input wire [31:0] w_data, input wire [4:0] w_addr, input wire w_ena,
   input wire [4:0] ra_addr, input wire [4:0] rb_addr, output reg [31:0] ra_data, output reg [31:0] rb_data, input wire clk);
@@ -48,7 +49,7 @@ yosys -l "$W/eq.log" -p "read_rtlil $W/a.il; async2sync; rename tt_um_alfadelta1
 rc=$?
 if [ $rc -eq 0 ]; then echo "ZA equiv a=c PROVEN"
 elif grep -q "are proven and" "$W/eq.status" 2>/dev/null; then
-  # equiv_status ran: report the leftover verbatim. Observed 2026-11-07: all
+  # equiv_status ran: report the leftover verbatim. Observed earlier: all
   # outputs and 5015 of 5016 $equiv cells proven. The leftover was an artefact of
   # equiv_make pairing: wfi_active keeps the alias name fv_wfi_active in build (c),
   # so it got no $equiv; the explicit equiv_add above pairs it (5017/5017).

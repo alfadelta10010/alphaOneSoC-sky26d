@@ -7,7 +7,7 @@
 //      cycle with the same imem_addr
 //   H2 likewise for a data request: dmem_req, dmem_addr, dmem_we, dmem_be
 //      (and dmem_wdata for a write) are unchanged
-// plus the stub's assertion that x0 is never written.
+// plus the stub's assertion that x0 is never written (regFile header).
 module core_hold_props (
     input  wire        clk, rst_in,
     input  wire [31:0] boot_addr,

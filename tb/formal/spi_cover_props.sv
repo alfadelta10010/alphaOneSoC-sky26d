@@ -1,4 +1,4 @@
-// Cover points for the bounded SPI check. They guard
+// Cover points for the bounded SPI check (spi_cover). They guard
 // spi_bb's assumption against vacuity: if a situation the properties are
 // about cannot happen under the same assumption, a green spi_bb proves
 // nothing about it. run.sh compiles this file once per point with
