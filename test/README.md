@@ -109,6 +109,16 @@ make -B FST=
 
 This will generate `tb.vcd` instead of `tb.fst`.
 
+## More programs at the pins
+
+`tb/pins/` runs the rest of the SoC's test programs through the same pins, on
+the RTL or on the hardened netlist, with the demo board's other devices
+modelled (OLED, keypad, gamepad, SD card): the UART's 16550A features and
+interrupts, the SPI controller, the CLINT, the syscon (reboot, watchdog,
+power-off, straps), the PWM, the gamepad receiver, DDR flash reads and the
+boot-time DDR sweep. They are plain Icarus Verilog runs, not cocotb tests,
+and TinyTapeout's CI does not run them; `tb/README.md` says how.
+
 ## Changing a test program
 
 The flash images in `firmware/*.hex` are checked in, so the tests need no

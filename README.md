@@ -10,6 +10,11 @@ watchdog. It is hardened for a 52.6 MHz clock.
 
 - [Read the documentation for project](docs/info.md)
 - [How the tests work, and how to run them](test/README.md)
+- [Pins, peripherals and the register map](docs/pins-and-peripherals.md)
+- [SoC architecture: address map, boot, QSPI engine, cache](docs/soc-architecture.md)
+- [The CPU core](docs/cpu-reference.md), [the boot contract](docs/boot-contract.md),
+  [DDR flash reads](docs/qspi-ddr.md) and [the device tree](docs/alphaone.dts)
+- [The pin-level SoC programs, the formal checks and riscv-formal](tb/README.md)
 
 ## What is Tiny Tapeout?
 
